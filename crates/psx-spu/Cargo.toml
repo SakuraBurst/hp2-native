@@ -1,0 +1,15 @@
+[package]
+name = "hp2-psx-spu"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97.1"
+description = "Deterministic read-only PlayStation SPU stereo mixer"
+publish = false
+license = "Apache-2.0"
+repository = "https://github.com/SakuraBurst/hp2-native"
+
+[dependencies]
+hp2-checkpoint = { path = "../checkpoint" }
+
+[lints.rust]
+unsafe_code = "forbid"

@@ -1,0 +1,17 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/test-data",
+    "crates/checkpoint",
+    "crates/checkpoint-derive",
+    "crates/potter-actors",
+    "crates/potter-archive",
+    "crates/potter-boot-image",
+    "crates/potter-disc",
+    "crates/potter-fe-image",
+    "crates/potter-language-frame",
+    "crates/potter-static-world",
+    "crates/psx-gpu-subset",
+    "crates/psx-spu",
+    "apps/hp2-native",
+]

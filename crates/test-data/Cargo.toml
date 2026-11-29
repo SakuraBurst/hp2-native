@@ -1,0 +1,15 @@
+[package]
+name = "hp2-test-data"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97.1"
+publish = false
+license = "Apache-2.0"
+repository = "https://github.com/SakuraBurst/hp2-native"
+
+[dependencies]
+hp2-potter-disc = { path = "../potter-disc" }
+hp2-potter-archive = { path = "../potter-archive" }
+hp2-potter-static-world = { path = "../potter-static-world" }
+[lints.rust]
+unsafe_code = "forbid"

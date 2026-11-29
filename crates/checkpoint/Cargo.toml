@@ -1,0 +1,11 @@
+[package]
+name = "hp2-checkpoint"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97.1"
+publish = false
+license = "Apache-2.0"
+repository = "https://github.com/SakuraBurst/hp2-native"
+
+[dependencies]
+hp2-checkpoint-derive = { path = "../checkpoint-derive" }

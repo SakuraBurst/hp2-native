@@ -1,0 +1,27 @@
+[package]
+name = "hp2-potter-language-frame"
+version = "0.1.0"
+edition = "2024"
+# Reproducible starting baseline, not a verified minimum supported version.
+rust-version = "1.97.1"
+description = "Native construction of the language-selection frame and the live language-selection scene (state 8) of Harry Potter 2 (PlayStation) from the original resources and US.GAM tables"
+publish = false
+license = "Apache-2.0"
+repository = "https://github.com/SakuraBurst/hp2-native"
+
+[dependencies]
+hp2-checkpoint = { path = "../checkpoint" }
+# Workspace crates only; no third-party dependencies.
+hp2-potter-fe-image = { path = "../potter-fe-image" }
+hp2-psx-gpu-subset = { path = "../psx-gpu-subset" }
+
+[dev-dependencies]
+# Workspace crates only: the end-to-end test reads the original CUE/BIN through the accepted readers.
+hp2-potter-archive = { path = "../potter-archive" }
+hp2-potter-disc = { path = "../potter-disc" }
+
+# No [build-dependencies].
+
+[lints.rust]
+# Also covers the test targets; src/lib.rs repeats it as #![forbid(unsafe_code)].
+unsafe_code = "forbid"

@@ -1,0 +1,10 @@
+/target/
+/dist/
+*.cue
+*.CUE
+*.bin
+*.BIN
+*.mcd
+*.MCD
+*.wav
+*.WAV

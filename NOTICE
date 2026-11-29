@@ -1,0 +1,18 @@
+hp2-native
+Copyright 2026 SakuraBurst
+
+Code and documentation were written by AI agents — Claude (Anthropic) as project
+lead and reviewer, OpenAI Codex as implementer — under the direction of SakuraBurst.
+
+hp2-native is an unofficial, non-commercial fan project. It includes no game data;
+a user-owned copy of the original game is required. Original game software,
+assets and trademarks belong to their respective owners. Harry Potter and related
+names are trademarks of their owners. This project is not affiliated with or
+endorsed by Warner Bros., Electronic Arts, Argonaut Games or Sony.
+
+PCSX-Redux (https://github.com/grumpycoders/pcsx-redux, GPL-2.0-or-later) was the
+reference emulator during development: the original game's behavior was recorded
+with it, and the software SPU mixer and GPU rasterizer follow the behavior of its
+build 176ab98188e2f7d7ed86f4f0963a2448ae264779. No PCSX-Redux files are included.
+
+Third-party Rust dependency attributions are in THIRD-PARTY-LICENSES.txt.

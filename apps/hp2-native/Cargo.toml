@@ -1,0 +1,58 @@
+[package]
+name = "hp2-native"
+default-run = "hp2-native"
+version = "0.1.0"
+edition = "2024"
+# Reproducible starting baseline, not a verified minimum supported version.
+rust-version = "1.97.1"
+description = "Native Harry Potter and the Chamber of Secrets engine using the player's PlayStation CUE/BIN image"
+publish = false
+license = "Apache-2.0"
+repository = "https://github.com/SakuraBurst/hp2-native"
+
+[lib]
+name = "hp2_native"
+path = "src/lib.rs"
+
+[[bin]]
+name = "hp2-native"
+path = "src/main.rs"
+
+[features]
+default = ["desktop"]
+# The window adapter (winit + wgpu). Without it the library is the deterministic core alone and
+# the binary supports only --headless and --help.
+desktop = ["dep:winit", "dep:wgpu", "dep:pollster", "dep:cpal"]
+
+[dependencies]
+hp2-psx-spu = { path = "../../crates/psx-spu" }
+hp2-checkpoint = { path = "../../crates/checkpoint" }
+hp2-potter-actors = { path = "../../crates/potter-actors" }
+hp2-potter-archive = { path = "../../crates/potter-archive" }
+hp2-potter-boot-image = { path = "../../crates/potter-boot-image" }
+hp2-potter-fe-image = { path = "../../crates/potter-fe-image" }
+hp2-potter-disc = { path = "../../crates/potter-disc" }
+hp2-potter-language-frame = { path = "../../crates/potter-language-frame" }
+hp2-potter-static-world = { path = "../../crates/potter-static-world" }
+hp2-psx-gpu-subset = { path = "../../crates/psx-gpu-subset" }
+# Desktop adapter only; exact versions available in the local Cargo cache (task 009).
+winit = { version = "=0.30.13", optional = true }
+wgpu = { version = "=30.0.1", optional = true, default-features = false, features = [
+    "std",
+    "parking_lot",
+    "vulkan",
+    "dx12",
+    "gles",
+    "wgsl",
+] }
+pollster = { version = "=0.4.0", optional = true }
+cpal = { version = "=0.16.0", optional = true }
+
+
+
+[lints.rust]
+# Also covers the test targets; src/lib.rs and src/main.rs repeat it as #![forbid(unsafe_code)].
+unsafe_code = "forbid"
+
+[dev-dependencies]
+hp2-test-data = { path = "../../crates/test-data" }

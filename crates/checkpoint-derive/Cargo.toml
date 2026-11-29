@@ -1,0 +1,16 @@
+[package]
+name = "hp2-checkpoint-derive"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97.1"
+publish = false
+license = "Apache-2.0"
+repository = "https://github.com/SakuraBurst/hp2-native"
+
+[lib]
+proc-macro = true
+
+[dependencies]
+syn = { version = "=2.0.119", features = ["full"] }
+quote = "=1.0.47"
+proc-macro2 = "=1.0.107"

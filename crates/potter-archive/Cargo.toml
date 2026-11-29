@@ -1,0 +1,20 @@
+[package]
+name = "hp2-potter-archive"
+version = "0.1.0"
+edition = "2024"
+# Reproducible starting baseline, not a verified minimum supported version.
+rust-version = "1.97.1"
+description = "Parser for the confirmed part of the POTTER.DIR index of Harry Potter 2 (PlayStation)"
+publish = false
+
+# No [dependencies] and no [build-dependencies]: the library has no runtime dependencies.
+license = "Apache-2.0"
+repository = "https://github.com/SakuraBurst/hp2-native"
+
+[dev-dependencies]
+# Test-only: tests/corpus.rs reads the accepted task-003 JSON evidence.
+serde_json = "=1.0.151"
+
+[lints.rust]
+# Also covers the test targets; src/lib.rs repeats it as #![forbid(unsafe_code)].
+unsafe_code = "forbid"

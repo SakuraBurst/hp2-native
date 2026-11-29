@@ -1,0 +1,68 @@
+name: Release
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: "0"
+  CARGO_BUILD_JOBS: "2"
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            platform: linux-x86_64
+          - os: windows-latest
+            platform: windows-x86_64
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Select the pinned Rust toolchain
+        run: rustup show active-toolchain
+      - name: Linux audio headers
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          if ! pkg-config --exists alsa; then
+            sudo apt-get update
+            sudo apt-get install -y pkg-config libasound2-dev
+          fi
+      - name: Build the player
+        run: cargo build --release --locked --bin hp2-native
+      - name: Refresh dependency notices
+        run: python .github/scripts/third_party_licenses.py --online
+      - name: Package
+        shell: bash
+        run: python .github/scripts/package_release.py --version "$GITHUB_REF_NAME" --platform "${{ matrix.platform }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hp2-native-${{ matrix.platform }}
+          path: dist/*
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: hp2-native-*
+          merge-multiple: true
+          path: dist
+      - name: Create the tagged GitHub release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --title "hp2-native $GITHUB_REF_NAME" --generate-notes

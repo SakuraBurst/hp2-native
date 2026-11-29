@@ -1,0 +1,17 @@
+[package]
+name = "hp2-potter-disc"
+version = "0.1.0"
+edition = "2024"
+# Reproducible starting baseline, not a verified minimum supported version.
+rust-version = "1.97.1"
+description = "Read-only access to POTTER.DIR/POTTER.DAT in the raw MODE2/2352 CUE/BIN image of Harry Potter 2 (PlayStation)"
+publish = false
+
+# No [dependencies], no [build-dependencies] and no [dev-dependencies]: the tests build their
+# fixtures by hand and read the accepted evidence files as raw bytes.
+license = "Apache-2.0"
+repository = "https://github.com/SakuraBurst/hp2-native"
+
+[lints.rust]
+# Also covers the test targets; src/lib.rs repeats it as #![forbid(unsafe_code)].
+unsafe_code = "forbid"

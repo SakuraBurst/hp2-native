@@ -1,0 +1,20 @@
+[package]
+name = "hp2-psx-gpu-subset"
+version = "0.1.0"
+edition = "2024"
+# Reproducible starting baseline, not a verified minimum supported version.
+rust-version = "1.97.1"
+description = "Bounded CPU model of the PlayStation GPU commands drawn by the language-selection frame of Harry Potter 2, following the PCSX-Redux 176ab981 soft renderer"
+publish = false
+
+# No [dependencies], no [build-dependencies] and no [dev-dependencies]: the tests build their fixtures
+# by hand and read the accepted evidence files as raw bytes.
+license = "Apache-2.0"
+repository = "https://github.com/SakuraBurst/hp2-native"
+
+[lints.rust]
+# Also covers the test targets; src/lib.rs repeats it as #![forbid(unsafe_code)].
+unsafe_code = "forbid"
+
+[dependencies]
+hp2-checkpoint = { path = "../checkpoint" }
