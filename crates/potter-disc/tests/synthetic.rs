@@ -493,10 +493,20 @@ fn bin_must_exist_be_a_file_and_hold_whole_sectors() {
     assert!(error.to_string().contains("FIXTURE.BIN"), "{error}");
 
     fs::create_dir(dir.join("FIXTURE.BIN")).unwrap();
-    assert!(matches!(
-        Disc::open(dir.join("FIXTURE.CUE")),
-        Err(DiscError::BinNotAFile { .. })
-    ));
+    let error = Disc::open(dir.join("FIXTURE.CUE")).unwrap_err();
+    // Windows refuses to open a directory as a file, so there the open itself fails.
+    assert!(
+        matches!(error, DiscError::BinNotAFile { .. })
+            || (cfg!(windows)
+                && matches!(
+                    &error,
+                    DiscError::Io {
+                        what: "open the BIN",
+                        ..
+                    }
+                )),
+        "{error}"
+    );
 
     let missing_cue = Disc::open(dir.join("MISSING.CUE")).unwrap_err();
     assert!(matches!(
