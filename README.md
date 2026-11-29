@@ -150,8 +150,8 @@ rasterizer follow the behavior of its build `176ab981`.
 
 ## Written by AI
 
-Code and documentation were written by AI agents — Claude (Anthropic) as project
-lead and reviewer, OpenAI Codex as implementer — under the direction of SakuraBurst.
+Code and documentation were written by AI agents: Claude (Anthropic) as project
+lead and reviewer, OpenAI Codex as implementer.
 
 ## Legal and license
 
